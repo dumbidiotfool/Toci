@@ -8,7 +8,7 @@ A factory reset is an instruction to the operating system. Toci's instruction go
 
 ## Install
 
-Download `toci-debug.apk` from the [latest release](../../releases/latest). New versions install as updates over old ones — no uninstall needed, because the signing key is committed (`android/app/toci-debug.keystore`) and `versionCode` derives from commit count.
+Download `toci-debug.apk` from the [latest release](../../releases/latest). New versions install as updates over old ones: no uninstall needed, because the signing key is committed (`android/app/toci-debug.keystore`) and `versionCode` derives from commit count.
 
 ## Releasing
 
@@ -28,7 +28,7 @@ Push:
 ./push.sh "your commit message"
 ~~~
 
-`push.sh` shows the version it will produce *before* pushing, then hands off to CI. X and Y only change when explicitly requested — editing `VERSION` is the whole ceremony.
+`push.sh` shows the version it will produce *before* pushing, then hands off to CI. X and Y only change when explicitly requested: editing `VERSION` is the whole ceremony.
 
 ## Architectural constraint
 
