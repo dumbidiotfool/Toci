@@ -29,9 +29,20 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(s: Bundle?) {
         super.onCreate(s)
         ensureDuressKey()
+        registerPanicReceiver(this)
 
         if (intent.getBooleanExtra("fire", false)) {
             fireWipe()
+            return
+        }
+
+        if (intent.getBooleanExtra("ceremony", false) || (intent.getBooleanExtra("destruction", false) && !CeremonyPrefs.isArmed(this))) {
+            val view = ComposeView(this).apply {
+                setContent {
+                    CeremonyFlow { /* Handle armed state persistence here */ }
+                }
+            }
+            setContentView(view)
             return
         }
 
