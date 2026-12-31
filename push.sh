@@ -22,4 +22,4 @@ git push origin main
 
 echo ""
 echo "  pushed. CI is building and will publish:"
-echo "  https://github.com/correspondenceadg-cmyk/Toci/releases/tag/v${XY}.${N}"
+echo "  https://github.com/indelibleedifice/Toci/releases/tag/v${XY}.${N}"
