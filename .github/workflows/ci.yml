@@ -12,13 +12,13 @@ on:
 
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   verify:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
@@ -27,9 +27,10 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - uses: android-actions/setup-android@v3
+      - uses: nttld/setup-ndk@v1
         with:
-          ndk-version: '28.0.12433566'
+          ndk-version: r28c
+          link-to-sdk: true
 
       - uses: dtolnay/rust-toolchain@stable
         with:
@@ -39,10 +40,17 @@ jobs:
         with:
           workspaces: app
 
-      - uses: gradle/actions/setup-gradle@v3
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          gradle-version: '8.9'
 
       - name: install cargo-ndk
         run: cargo install cargo-ndk --version 3.5.4 --locked
+
+      - name: test
+        run: |
+          cd app
+          cargo test --release
 
       - name: build
         run: |
@@ -59,7 +67,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
@@ -68,9 +76,10 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - uses: android-actions/setup-android@v3
+      - uses: nttld/setup-ndk@v1
         with:
-          ndk-version: '28.0.12433566'
+          ndk-version: r28c
+          link-to-sdk: true
 
       - uses: dtolnay/rust-toolchain@stable
         with:
@@ -80,7 +89,9 @@ jobs:
         with:
           workspaces: app
 
-      - uses: gradle/actions/setup-gradle@v3
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          gradle-version: '8.9'
 
       - name: install cargo-ndk
         run: cargo install cargo-ndk --version 3.5.4 --locked
@@ -99,6 +110,11 @@ jobs:
           echo "tag=v${XY}.${N}" >> "$GITHUB_OUTPUT"
           echo ""
           echo "  releasing ${XY}.${N} (versionCode ${CODE})"
+
+      - name: test
+        run: |
+          cd app
+          cargo test --release
 
       - name: build
         run: |
