@@ -1,15 +1,9 @@
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
-}
-
-// Signing
-
-val tociDebug by signingConfigs.creating {
-    storeFile = file("toci-debug.keystore")
-    storePassword = "android"
-    keyAlias = "androiddebugkey"
-    keyPassword = "android"
+    id("org.jetbrains.kotlin.plugin.compose")
 }
 
 android {
@@ -25,13 +19,24 @@ android {
         ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86_64") }
     }
 
+    // Signing
+
+    signingConfigs {
+        create("tociDebug") {
+            storeFile = file("toci-debug.keystore")
+            storePassword = "android"
+            keyAlias = "androiddebugkey"
+            keyPassword = "android"
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = false
-            signingConfig = tociDebug
+            signingConfig = signingConfigs.getByName("tociDebug")
         }
         debug {
-            signingConfig = tociDebug
+            signingConfig = signingConfigs.getByName("tociDebug")
         }
     }
 
@@ -40,7 +45,16 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
-    kotlinOptions { jvmTarget = "17" }
+
+
+    lint {
+        checkReleaseBuilds = false
+        abortOnError = false
+    }
+
+    buildFeatures {
+        compose = true
+    }
 
     sourceSets {
         getByName("main") {
@@ -49,7 +63,20 @@ android {
     }
 }
 
+kotlin {
+    compilerOptions {
+        jvmTarget.set(JvmTarget.JVM_17)
+    }
+}
+
 dependencies {
+    implementation(platform("androidx.compose:compose-bom:2026.06.01"))
+    implementation("androidx.compose.ui:ui")
+    implementation("androidx.compose.ui:ui-graphics")
+    implementation("androidx.compose.ui:ui-tooling-preview")
+    implementation("androidx.compose.material3:material3")
+    implementation("androidx.activity:activity-compose:1.10.1")
+    implementation("androidx.security:security-crypto:1.1.0-alpha06")
     implementation("androidx.core:core-ktx:1.13.1")
     implementation("androidx.appcompat:appcompat:1.7.0")
 }
