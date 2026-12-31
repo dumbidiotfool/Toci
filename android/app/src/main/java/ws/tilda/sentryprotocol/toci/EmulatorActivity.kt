@@ -56,11 +56,11 @@ fun EmulatorScreen() {
         wait(500)
 
         val partitions = listOf(
-            ("userdata", "128GB", 60000),
-            ("metadata", "16MB", 100),
-            ("cache", "256MB", 2000),
-            ("persist", "32MB", 300),
-            ("modem", "64MB", 500)
+            Triple("userdata", "128GB", 60000),
+            Triple("metadata", "16MB", 100),
+            Triple("cache", "256MB", 2000),
+            Triple("persist", "32MB", 300),
+            Triple("modem", "64MB", 500)
         )
 
         for ((name, sizeStr, _) in partitions) {
