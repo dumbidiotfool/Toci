@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
@@ -14,10 +15,11 @@ import androidx.compose.foundation.verticalScroll
 
 @Composable
 fun DebugConsole(onClose: () -> Unit, onSetStatus: (WipeStatus) -> Unit) {
+    val context = LocalContext.current
     var showEmulator by remember { mutableStateOf(false) }
 
     if (showEmulator) {
-        EmulatorTicker { showEmulator = false }
+        EmulatorScreen()
         return
     }
     AlertDialog(
@@ -28,7 +30,6 @@ fun DebugConsole(onClose: () -> Unit, onSetStatus: (WipeStatus) -> Unit) {
                 Text("Wipe States", style = MaterialTheme.typography.titleMedium)
                 Button(
                     onClick = { 
-                        val context = androidx.compose.ui.platform.LocalContext.current
                         context.startActivity(android.content.Intent(context, GhostActivity::class.java))
                         onClose()
                     },
@@ -38,7 +39,6 @@ fun DebugConsole(onClose: () -> Unit, onSetStatus: (WipeStatus) -> Unit) {
 
                 Button(
                     onClick = { 
-                        val context = androidx.compose.ui.platform.LocalContext.current
                         context.startActivity(android.content.Intent(context, EmulatorActivity::class.java))
                         onClose()
                     },
@@ -51,7 +51,6 @@ fun DebugConsole(onClose: () -> Unit, onSetStatus: (WipeStatus) -> Unit) {
                 WipeStatus.values().forEach { status ->
                     Button(
                         onClick = { 
-                            val context = androidx.compose.ui.platform.LocalContext.current
                             val intent = android.content.Intent(context, ProgressScreen::class.java).apply {
                                 putExtra("debug_preview", true)
                                 putExtra("debug_status", status.name)
