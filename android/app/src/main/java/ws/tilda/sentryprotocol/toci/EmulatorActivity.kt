@@ -64,7 +64,7 @@ fun EmulatorScreen() {
         )
 
         for ((name, sizeStr, _) in partitions) {
-            log("Opening /dev/block/by-name/$name -> FD: $((10..99).random())")
+            log("Opening /dev/block/by-name/$name -> FD: ${(10..99).random()}")
             wait(300)
             log("ioctl(BLKSECDISCARD) on $name ($sizeStr) -> SUCCESS")
             wait(400)
