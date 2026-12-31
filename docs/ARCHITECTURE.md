@@ -2,8 +2,8 @@
 
 ## Two layers
 
-- Layer 1 (C, `firmware/`) — issues the ioctl the kernel interprets. No state, no files.
-- Layer 2 (Rust, `app/`) — orchestrates the ladder, drives the verification gate, owns the JNI surface.
+- Layer 1 (C, `firmware/`): issues the ioctl the kernel interprets. No state, no files.
+- Layer 2 (Rust, `app/`): orchestrates the ladder, drives the verification gate, owns the JNI surface.
 
 Seven functions cross the boundary. Only `toci_result_t` crosses as a struct.
 
@@ -13,7 +13,7 @@ TianoCore EDK II is a C codebase. Native NVMe sanitize and ATA Secure Erase defi
 
 ## Why Rust for the application
 
-Ownership eliminates the use-after-free, double-close, and uninitialised-buffer classes of bugs that would be catastrophic in a wipe tool. The binary cost is ~200 KB — acceptable.
+Ownership eliminates the use-after-free, double-close, and uninitialised-buffer classes of bugs that would be catastrophic in a wipe tool. The binary cost is ~200 KB: acceptable.
 
 ## Trust boundary
 
